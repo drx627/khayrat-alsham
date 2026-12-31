@@ -54,13 +54,14 @@ footer{background:var(--green);color:#eaf5ec;padding:42px 20px;text-align:center
 </div></section>
 <nav class="cats" id="cats"></nav>
 <div class="toolbar"><div class="result" id="result"></div><select id="sort"><option value="default">الترتيب الافتراضي</option><option value="low">السعر: من الأقل</option><option value="high">السعر: من الأعلى</option><option value="name">الاسم</option></select></div>
+<section class="wrap" style="padding-top:22px"><div style="background:#fff;border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 14px 35px rgba(60,35,10,.08)"><h2 style="margin:0 0 14px">📍 وين بتلاقونا؟</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px"><div style="background:#fff8ec;border-radius:18px;padding:16px"><b>🛍️ الخميس / Donnerstag</b><br>Auto Kino Essen</div><div style="background:#fff8ec;border-radius:18px;padding:16px"><b>📍 السبت / Samstag</b><br>Schalke<br>Willy-Brandt-Allee 49, Gelsenkirchen</div><div style="background:#eaf7ee;border-radius:18px;padding:16px"><b>❤️ أهلًا وسهلًا</b><br>للطلب والاستفسار واتساب فقط كتابة:<br><a href="https://wa.me/4917662021414" target="_blank" rel="noopener" style="font-weight:1000;color:var(--green);direction:ltr;display:inline-block">+49 176 62021414</a></div></div></div></section>
 <main id="main"></main><div class="empty" id="empty">ما لقينا منتج مطابق لبحثك.</div>
 <footer><b>خيرات الشام</b><br><a href="https://www.tiktok.com/@khairat.syria" target="_blank" rel="noopener" style="display:inline-block;background:#111;color:#fff;padding:11px 18px;border-radius:999px;font-weight:1000;margin:10px 0">♪ TikTok @khairat.syria</a><br>منتجات مختارة من خيرات الشام<br><small>الأسعار المعروضة للمنتجات، وتكلفة الشحن تُحسب عند تأكيد الطلب.</small></footer>
 <div class="overlay" id="overlay"></div>
 <aside class="drawer" id="drawer" aria-label="سلة التسوق">
 <div class="drawer-head"><h2>🛒 سلة التسوق</h2><button class="close" id="closeCart">×</button></div>
 <div class="items" id="items"></div>
-<div class="drawer-foot"><div class="total"><span>المجموع</span><span id="total">0,00 €</span></div><div class="note">المجموع للمنتجات فقط، بدون الشحن. انسخ الطلب وابعته لإتمام الشراء.</div><button class="order" id="copyOrder">نسخ الطلب</button><button class="copy" id="clearCart">تفريغ السلة</button></div>
+<div class="drawer-foot"><div class="total"><span>المجموع</span><span id="total">0,00 €</span></div><div class="note">المجموع للمنتجات فقط، بدون الشحن. انسخ الطلب وابعته لإتمام الشراء.</div><button class="order" id="whatsOrder" style="background:#25d366">اطلب عبر واتساب</button><button class="order" id="copyOrder">نسخ الطلب</button><button class="copy" id="clearCart">تفريغ السلة</button></div>
 </aside>
 <div class="toast" id="toast">انضاف للسلة ✓</div>
 <script>document.write('<script src="products.js?v='+Date.now()+'"><\/script>')</script>
@@ -111,6 +112,7 @@ $('copyOrder').onclick=async()=>{
  const lines=['طلب من خيرات الشام','',...entries.map(({p,q})=>`• ${p.ar} (${p.weight}) × ${q} = ${eur(p.price*q)}`),'',`المجموع بدون الشحن: ${eur(entries.reduce((s,x)=>s+x.p.price*x.q,0))}`];
  try{await navigator.clipboard.writeText(lines.join('\n'));toast('انسخ الطلب ✓')}catch(e){prompt('انسخ الطلب:',lines.join('\n'))}
 };
+$('whatsOrder').onclick=()=>{const entries=Object.entries(cart).map(([id,q])=>({p:DATA.products.find(x=>x.id==id),q})).filter(x=>x.p);const text=entries.length?['مرحبًا خيرات الشام، بدي أطلب:','',...entries.map(({p,q})=>`• ${p.ar} (${p.weight}) × ${q} = ${eur(p.price*q)}`),'',`المجموع بدون الشحن: ${eur(entries.reduce((sum,x)=>sum+x.p.price*x.q,0))}`].join('\n'):'مرحبًا خيرات الشام، عندي استفسار عن المنتجات.';window.open('https://wa.me/4917662021414?text='+encodeURIComponent(text),'_blank')};
 renderCats();render();renderCart();
 </script>
 </body></html>
