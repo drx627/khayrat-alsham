@@ -14,7 +14,7 @@ header{position:sticky;top:0;z-index:30;background:rgba(255,250,240,.94);backdro
 .logo{display:flex;align-items:center;gap:12px;min-width:max-content}.mark{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 25%,#178a52,var(--green));color:#fff;border:2px solid var(--gold);font-size:25px}
 .logo b{display:block;font-size:24px;color:var(--green);line-height:1}.logo small{letter-spacing:.18em;color:var(--muted);font-weight:700}
 .search{flex:1;position:relative}.search input{width:100%;border:1px solid var(--line);background:#fff;border-radius:999px;padding:13px 46px 13px 18px;outline:none}.search input:focus{border-color:var(--green2);box-shadow:0 0 0 4px rgba(11,90,52,.12)}.search span{position:absolute;right:17px;top:50%;transform:translateY(-50%)}
-.cartbtn{border:0;background:var(--green);color:#fff;border-radius:999px;padding:13px 18px;font-weight:900;display:flex;gap:9px;align-items:center}.count{background:var(--red);min-width:25px;height:25px;border-radius:50%;display:grid;place-items:center;padding:0 6px}
+.cartbtn{border:0;background:var(--green);color:#fff;border-radius:999px;padding:13px 18px;font-weight:900;display:flex;gap:9px;align-items:center}.tiktokbtn{background:#111;color:#fff;border-radius:999px;padding:13px 18px;font-weight:1000;display:flex;gap:8px;align-items:center;white-space:nowrap}.tiktokbtn:hover{background:#000}.count{background:var(--red);min-width:25px;height:25px;border-radius:50%;display:grid;place-items:center;padding:0 6px}
 .hero{max-width:1280px;margin:24px auto 0;padding:0 20px}.hero-card{overflow:hidden;border-radius:32px;background:radial-gradient(circle at 12% 20%,rgba(216,180,90,.5),transparent 28%),linear-gradient(135deg,#042d1a,#0b5a34 58%,#12804a);color:#fff;padding:clamp(30px,6vw,72px);box-shadow:var(--shadow);position:relative}
 .hero-card:after{content:"✦";position:absolute;left:34px;bottom:-42px;font-size:180px;color:rgba(255,255,255,.08)}
 .eyebrow{color:#f3d98b;font-weight:900;letter-spacing:.08em}.hero h1{font-size:clamp(38px,7vw,76px);line-height:1.08;margin:12px 0}.hero p{font-size:clamp(16px,2.4vw,21px);line-height:1.9;max-width:720px;color:#eef7ef}.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.stats span{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.24);padding:9px 14px;border-radius:999px;font-weight:800}
@@ -43,18 +43,19 @@ footer{background:var(--green);color:#eaf5ec;padding:42px 20px;text-align:center
 <header><div class="nav">
 <a class="logo" href="#"><span class="mark">🌿</span><span><b>خيرات الشام</b><small>KHAYRAT ALSHAM</small></span></a>
 <label class="search"><span>🔎</span><input id="search" type="search" placeholder="ابحث عن بهار، خلطة، عشب..."></label>
+<a class="tiktokbtn" href="https://www.tiktok.com/@khairat.syria" target="_blank" rel="noopener">♪ TikTok</a>
 <button class="cartbtn" id="openCart">🛒 السلة <span class="count" id="cartCount">0</span></button>
 </div></header>
 <section class="hero"><div class="hero-card">
 <div class="eyebrow">بهارات الشام الأصيلة</div>
 <h1>نكهة البيت،<br>من خيرات الشام.</h1>
 <p>64 منتجًا من البهارات والخلطات والأعشاب والمجففات والألوان الغذائية، مرتبة بأقسام واضحة مع الوزن والسعر لكل منتج.</p>
-<div class="stats"><span>64 منتجًا</span><span>6 أقسام</span><span>أوزان وأسعار واضحة</span></div>
+<div class="stats"><span>64 منتجًا</span><span>6 أقسام</span><span>أوزان وأسعار واضحة</span><a href="https://www.tiktok.com/@khairat.syria" target="_blank" rel="noopener" style="background:#111;color:#fff;border:1px solid rgba(255,255,255,.35);padding:9px 14px;border-radius:999px;font-weight:900">♪ تابعنا على TikTok @khairat.syria</a></div>
 </div></section>
 <nav class="cats" id="cats"></nav>
 <div class="toolbar"><div class="result" id="result"></div><select id="sort"><option value="default">الترتيب الافتراضي</option><option value="low">السعر: من الأقل</option><option value="high">السعر: من الأعلى</option><option value="name">الاسم</option></select></div>
 <main id="main"></main><div class="empty" id="empty">ما لقينا منتج مطابق لبحثك.</div>
-<footer><b>خيرات الشام</b><br>منتجات مختارة من خيرات الشام<br><small>الأسعار المعروضة للمنتجات، وتكلفة الشحن تُحسب عند تأكيد الطلب.</small></footer>
+<footer><b>خيرات الشام</b><br><a href="https://www.tiktok.com/@khairat.syria" target="_blank" rel="noopener" style="display:inline-block;background:#111;color:#fff;padding:11px 18px;border-radius:999px;font-weight:1000;margin:10px 0">♪ TikTok @khairat.syria</a><br>منتجات مختارة من خيرات الشام<br><small>الأسعار المعروضة للمنتجات، وتكلفة الشحن تُحسب عند تأكيد الطلب.</small></footer>
 <div class="overlay" id="overlay"></div>
 <aside class="drawer" id="drawer" aria-label="سلة التسوق">
 <div class="drawer-head"><h2>🛒 سلة التسوق</h2><button class="close" id="closeCart">×</button></div>
