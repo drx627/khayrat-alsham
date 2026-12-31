@@ -2,8 +2,9 @@
 // كل منتج بسطر واحد. غيّر الاسم أو الوزن أو السعر، وبعدين اضغط Commit changes.
 // الأقسام: whole=بهارات حب وبذور | ground=بهارات مطحونة | mixes=خلطات وتتبيلات | herbs=أعشاب وورقيات | pantry=مجففات ومونة | colors=ألوان غذائية
 // لإخفاء منتج ضيف: "hidden": true
+// لعمل تخفيض: خلي "price" هو السعر بعد التخفيض، وضيف "oldPrice" للسعر قبل التخفيض. مثال: "price": 5.0, "oldPrice": 6.0
 window.KHAYRAT_PRODUCTS = [
-  {"id": 1, "ar": "فليفلة حلوة خشنة", "de": "Süße grobe Paprika", "weight": "400 g", "price": 6.0, "cat": "whole"},
+  {"id": 1, "ar": "فليفلة حلوة خشنة", "de": "Süße grobe Paprika", "weight": "400 g", "price": 5.0, "oldPrice": 6.0, "cat": "whole"},
   {"id": 2, "ar": "فليفلة حارة خشنة", "de": "Grobe scharfe Paprika", "weight": "400 g", "price": 5.0, "cat": "whole"},
   {"id": 3, "ar": "فليفلة حارة ناعمة", "de": "Scharfes Paprikapulver", "weight": "400 g", "price": 5.0, "cat": "ground"},
   {"id": 4, "ar": "سماق حب", "de": "Ganze Sumachbeeren", "weight": "300 g", "price": 4.5, "cat": "whole"},
